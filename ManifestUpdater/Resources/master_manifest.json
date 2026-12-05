@@ -1,4 +1,6 @@
 {
   "GeneratedManifestUrl": "https://raw.githubusercontent.com/Pathfinder-WOTR-Modding-Community/ModFinder/main/ManifestUpdater/Resources/generated_manifest.json",
-  "ExternalManifestUrls": [ ]
+  "ExternalManifestUrls": [
+    "https://raw.githubusercontent.com/nixgnot/WOTR-CONTENTS-MODS-CN/main/QuickLocalization/ModFinderManifest.json"
+  ]
 }
