@@ -1758,6 +1758,24 @@
     },
 
     {
+        "Name": "PerformanceImprove",
+        "Author": "NoFires",
+        "Id": {
+            "Id": "PerformanceImprove",
+            "Type": "UMM"
+        },
+        "Service": {
+            "GitHub": {
+                "Owner": "NoFires",
+                "RepoName": "PerformanceImprove"
+            }
+        },
+        "About": "(AI coded) Performance optimization and diagnostics suite: faster area transitions and TabletopTweaks old-save loading, lazy placeholder level-ups, deferred NPC views, fast reflection probe bakes, incremental GC with crash rollback, portrait/overtip smoothness, vendor/corpse cleanup, and bilingual EN/ZH UI.",
+        "HomepageUrl": "https://github.com/NoFires/PerformanceImprove",
+        "Tags": [ "Utilities", "Bugfix", "AI_Coded" ]
+    },
+
+    {
         "Name": "Prestige Minus",
         "Author": "string",
         "Id": {
