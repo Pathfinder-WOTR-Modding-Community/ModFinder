@@ -1884,6 +1884,24 @@
     },
 
     {
+        "Name": "Quick Cast",
+        "Author": "Hambeard (Updated by NoFires)",
+        "Id": {
+            "Id": "QuickCast",
+            "Type": "UMM"
+        },
+        "Service": {
+            "GitHub": {
+                "Owner": "NoFires",
+                "RepoName": "QuickCast"
+            }
+        },
+        "About": "(AI assisted) Redesigned and rewritten continuation of Hambeard's QuickCast mod. Adds a moveable, collapsible quick-access UI for casting spells, activating class features and stances, using scrolls, potions, wands, rods, and gadgets, and pinning per-character favorites.",
+        "HomepageUrl": "https://github.com/NoFires/QuickCast",
+        "Tags": [ "UserInterface", "Utilities", "Gameplay", "AI_Coded" ]
+    },
+
+    {
         "Name": "Random Equipment",
         "Author": "Hambeard",
         "Id": {
