@@ -1920,6 +1920,24 @@
     },
 
     {
+        "Name": "QuickLocalization",
+        "Author": "skyswordkill (Updated by NoFires & nixgnot)",
+        "Id": {
+            "Id": "QuickLocalization",
+            "Type": "UMM"
+        },
+        "Service": {
+            "GitHub": {
+                "Owner": "NoFires",
+                "RepoName": "QuickLocalization"
+            }
+        },
+        "About": "(AI assisted) External Chinese localization loader, incremental updater, and untranslated mod auditor for Pathfinder: WotR. Supports regular & TTT localization packs, hot reload, SHA256 auto-update from WOTR-CONTENTS-MODS-CN, and feedback export.",
+        "HomepageUrl": "https://github.com/nixgnot/WOTR-CONTENTS-MODS-CN",
+        "Tags": [ "Utilities", "UserInterface", "AI_Coded" ]
+    },
+
+    {
         "Name": "Random Equipment",
         "Author": "Hambeard",
         "Id": {
