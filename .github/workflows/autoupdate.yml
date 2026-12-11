@@ -6,7 +6,7 @@ on:
       - 'ManifestUpdater/Resources/internal_manifest.json'
   # Every 90 minutes. We apparently are hitting rate limiting now with 45 mins. GitHub limit is 1000 / hour and Nexus is 500 / hour.
   schedule:
-  - cron: "0/90 * * * *"
+  - cron: '7 */2 * * *'
       
 env:
   GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
