@@ -515,7 +515,7 @@
     },
 
     {
-        "Name": "DragonChanges&Additions",
+        "Name": "DragonChanges",
         "Author": "CascadingDragon",
         "Id": {
             "Id": "DragonChanges",
@@ -850,6 +850,29 @@
         },
         "HomepageUrl": "https://github.com/HeroOfCows/HKS_OrderOfTheNail_fix/",
         "Tags": [ "Gameplay" ]
+    },
+    
+    {
+        "Name": "Heroes of Might and Magic Equipment (英雄无敌装备 · 共鸣)",
+        "Author": "YG",
+        "Id": {
+            "Id": "HeroesEquipmentMod",
+            "Type": "UMM"
+        },
+        "Service": {
+            "GitHub": {
+                "Owner": "cccccjjjjoker",
+                "RepoName": "wotr-heroes-equipment-mod"
+            }
+        },
+        "About": "Adds 86 Heroes of Might and Magic items, including 32 level-scaling dynasty weapons and seven equipment resonance sets. Supports English and Simplified Chinese.",
+        "HomepageUrl": "https://github.com/cccccjjjjoker/wotr-heroes-equipment-mod",
+        "Tags": [
+            "Content",
+            "Gameplay",
+            "Homebrew",
+            "AI_Coded"
+        ]
     },
 
     {
