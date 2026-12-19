@@ -1383,6 +1383,24 @@
     },
 
     {
+        "Name": "More Responsive Level-Up Screen",
+        "Author": "Xgatt",
+        "Id": {
+            "Id": "MoreResponsiveLevelUp",
+            "Type": 'UMM"
+        },
+        "Service": {
+            "GitHub": {
+                "Owner": "Xgatt",
+                "RepoName": "MoreResponsiveLevelUp"
+            }
+        },
+        "About": "Make the level-up screen much smoother to use",
+        "HomepageUrl": "https://github.com/Xgatt/MoreResponsiveLevelUp/",
+        "Tags": [ "Bugfix", "UserInterface" ]
+    },
+
+    {
         "Name": "Morvarch's Playstyle Expansions",
         "Author": "Morvarch Princess",
         "Id": {
