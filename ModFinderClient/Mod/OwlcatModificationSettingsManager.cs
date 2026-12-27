@@ -47,11 +47,11 @@ namespace ModFinder.Mod
     private static SettingsData Load()
     {
       if (File.Exists(SettingsPath))
-        return IOTool.Read<SettingsData>(SettingsPath);
+        return IOTool.Read<SettingsData>(SettingsPath) ?? new(); // Null if the file is empty
       else if (File.Exists(OldSettingsPath))
       {
         File.Move(OldSettingsPath, SettingsPath, overwrite: true);
-        return IOTool.Read<SettingsData>(SettingsPath);
+        return IOTool.Read<SettingsData>(SettingsPath) ?? new(); // Null if the file is empty
       }
       else
         return new();
