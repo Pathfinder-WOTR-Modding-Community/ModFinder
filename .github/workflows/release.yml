@@ -1,81 +1,65 @@
-# This workflow uses actions that are not certified by GitHub.
-# They are provided by a third-party and are governed by
-# separate terms of service, privacy policy, and support
-# documentation.
-
-# This workflow will build, test, sign and package a WPF or Windows Forms desktop application
-# built on .NET Core.
-# To learn how to migrate your existing application to .NET Core,
-# refer to https://docs.microsoft.com/en-us/dotnet/desktop-wpf/migration/convert-project-from-net-framework
-#
-# To configure this workflow:
-#
-# 1. Configure environment variables
-# GitHub sets default environment variables for every workflow run.
-# Replace the variables relative to your project in the "env" section below.
-#
-# 2. Signing
-# Generate a signing certificate in the Windows Application
-# Packaging Project or add an existing signing certificate to the project.
-# Next, use PowerShell to encode the .pfx file using Base64 encoding
-# by running the following Powershell script to generate the output string:
-#
-# $pfx_cert = Get-Content '.\SigningCertificate.pfx' -Encoding Byte
-# [System.Convert]::ToBase64String($pfx_cert) | Out-File 'SigningCertificate_Encoded.txt'
-#
-# Open the output file, SigningCertificate_Encoded.txt, and copy the
-# string inside. Then, add the string to the repo as a GitHub secret
-# and name it "Base64_Encoded_Pfx."
-# For more information on how to configure your signing certificate for
-# this workflow, refer to https://github.com/microsoft/github-actions-for-desktop-apps#signing
-#
-# Finally, add the signing certificate password to the repo as a secret and name it "Pfx_Key".
-# See "Build the Windows Application Packaging project" below to see how the secret is used.
-#
-# For more information on GitHub Actions, refer to https://github.com/features/actions
-# For a complete CI/CD sample to get started with GitHub Action workflows for Desktop Applications,
-# refer to https://github.com/microsoft/github-actions-for-desktop-apps
-
 name: Release
 
 on:
-  workflow_dispatch:
   push:
     tags:
       - "v*"
+  # Manual runs build and upload the zip as a workflow artifact, without releasing
+  workflow_dispatch:
+
+permissions:
+  contents: write
 
 jobs:
   build:
     runs-on: windows-latest
-    strategy:
-      matrix:
-        dotnet-version: ['5.0.x' ]
 
     steps:
-      - uses: actions/checkout@v2
-      - name: Setup .NET Core SDK ${{ matrix.dotnet-version }}
-        uses: actions/setup-dotnet@v1.7.2
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-dotnet@v6
         with:
-          dotnet-version: ${{ matrix.dotnet-version }}
-      - name: Install dependencies
-        run: dotnet restore
-      - name: Build
+          dotnet-version: "8.0.x"
+
+      - name: Determine version
+        shell: pwsh
         run: |
-          $appversion = "${{ github.ref_name }}".substring(1)
-          echo $appversion
-          dotnet build ./ModFinderClient --configuration Release -o ./output/ModFinder --no-restore /p:AssemblyVersion=$appversion,VersionSuffix=rel,VersionPrefix=$appversion
-      - name: list
-        run: ls -r
-      - name: Zip Release
-        uses: TheDoctor0/zip-release@0.6.0
+          if ($env:GITHUB_REF_TYPE -eq "tag") {
+            # The in-app update check can only parse vX.Y.Z
+            if ($env:GITHUB_REF_NAME -notmatch '^v(\d+\.\d+\.\d+)$') {
+              throw "Tag '$env:GITHUB_REF_NAME' must look like v1.2.3"
+            }
+            $version = $Matches[1]
+          } else {
+            # -dev makes the app skip its update prompt
+            [xml]$proj = Get-Content ./ModFinderClient/ModFinder.csproj
+            $version = "$("$($proj.Project.PropertyGroup.Version)".Trim())-dev"
+          }
+          "VERSION=$version" >> $env:GITHUB_ENV
+
+      # /p:Version overrides the <Version> hardcoded in the csproj
+      - name: Publish
+        run: dotnet publish ./ModFinderClient/ModFinder.csproj -c Release -o ./output/ModFinder /p:Version=${{ env.VERSION }}
+
+      - name: Zip
+        shell: pwsh
+        run: Compress-Archive -Path ./output/ModFinder -DestinationPath ./output/ModFinder.zip
+
+      - name: Upload workflow artifact
+        if: github.ref_type != 'tag'
+        uses: actions/upload-artifact@v4
         with:
-          type: 'zip'
-          filename: 'ModFinder.zip'
-          exclusions: '*.git* /*node_modules/* .editorconfig'
-          directory: './output'
-      - name: Upload Release
-        uses: ncipollo/release-action@v1
-        with:
-          artifacts: "./output/ModFinder.zip"
-          artifactErrorsFailBuild: true
-          token: ${{ secrets.GITHUB_TOKEN }}
+          name: ModFinder
+          path: ./output/ModFinder.zip
+
+      - name: Create GitHub release
+        if: github.ref_type == 'tag'
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then
+            gh release upload "$GITHUB_REF_NAME" ./output/ModFinder.zip --clobber
+          else
+            gh release create "$GITHUB_REF_NAME" ./output/ModFinder.zip --title "$GITHUB_REF_NAME" --generate-notes --verify-tag
+          fi
