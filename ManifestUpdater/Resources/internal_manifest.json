@@ -2516,6 +2516,23 @@
     },
 
     {
+      "Name": "WrathDLSS",
+      "Author": "SeanConnerX0",
+      "Id": {
+        "Id": "WrathDLSS",
+        "Type": "Owlcat"
+      },
+      "Service": {
+        "Nexus": {
+          "ModID": "1329"
+        }
+      },
+      "About": "(AI coded) Adds NVIDIA DLSS and DLAA to the game's Graphics menu, with a choice of quality mode and DLSS model. Needs a GeForce RTX card.",
+      "HomepageUrl": "https://www.nexusmods.com/pathfinderwrathoftherighteous/mods/1329",
+      "Tags": [ "Visuals", "AI_Coded" ]
+    },
+
+    {
       "Name": "YogurtFixes",
       "Author": "Nieroo (uorypm)",
       "Id": {
