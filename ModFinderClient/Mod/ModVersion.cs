@@ -172,6 +172,9 @@ namespace ModFinder.Mod
 
     public override int GetHashCode()
     {
+      // Null for mods without version info, e.g. installed mods which are not in the manifest.
+      if (VersionNumbers is null) return 0;
+
       var stringBuilder = new StringBuilder(capacity: VersionNumbers.Length);
       foreach (int i in VersionNumbers)
       {

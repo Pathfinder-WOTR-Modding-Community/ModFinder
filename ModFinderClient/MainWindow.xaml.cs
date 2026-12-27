@@ -702,11 +702,18 @@ namespace ModFinder
 
     private async void DropTarget_Drop(object sender, DragEventArgs e)
     {
-      var files = (string[])e.Data.GetData(DataFormats.FileDrop);
-      foreach (var f in files)
+      try
       {
-        var result = await ModInstaller.InstallFromZip(f);
-        ProcessIntallResult(result);
+        var files = (string[])e.Data.GetData(DataFormats.FileDrop);
+        foreach (var f in files)
+        {
+          var result = await ModInstaller.InstallFromZip(f);
+          ProcessIntallResult(result);
+        }
+      }
+      catch (Exception ex)
+      {
+        Logger.Log.Error("Install from file failed.", ex);
       }
     }
 
