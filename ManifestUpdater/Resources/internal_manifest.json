@@ -1184,6 +1184,29 @@
     },
 
     {
+        "Name": "Mechanical Augmentation Ascension",
+        "Author": "YG",
+        "Id": {
+            "Id": "DCE",
+            "Type": "UMM"
+        },
+        "Service": {
+            "GitHub": {
+                "Owner": "cccccjjjjoker",
+                "RepoName": "wotr-mechanical-augmentation-ascension"
+            }
+        },
+        "About": "Adds a secondary mythic path, Numerian augments and a party-wide Augmentation tab. Works independently or with WotR Service Bar.",
+        "HomepageUrl": "https://github.com/cccccjjjjoker/wotr-mechanical-augmentation-ascension",
+        "Tags": [
+            "Content",
+            "Gameplay",
+            "Homebrew",
+            "AI_Coded"
+        ]
+    },
+
+    {
         "Name": "Mesmerist",
         "Author": "Telyl",
         "Id": {
@@ -2477,6 +2500,28 @@
         "About": "Adds a full romance path for Woljif Jefto, available for both male and female characters beginning in Act 3. Content continues through the rest of the game including the epilogue.",
         "HomepageUrl": "https://www.nexusmods.com/pathfinderwrathoftherighteous/mods/287",
         "Tags": [ "Content" ]
+    },
+
+    {
+        "Name": "WotR Service Bar",
+        "Author": "YG",
+        "Id": {
+            "Id": "WotRServiceBar",
+            "Type": "UMM"
+        },
+        "Service": {
+            "GitHub": {
+                "Owner": "cccccjjjjoker",
+                "RepoName": "wotr-service-bar"
+            }
+        },
+        "About": "Adds a second row for supported mod tabs on the PC interface. Includes a shared UI toolkit for mod authors.",
+        "HomepageUrl": "https://github.com/cccccjjjjoker/wotr-service-bar",
+        "Tags": [
+            "UserInterface",
+            "Utilities",
+            "AI_Coded"
+        ]
     },
 
     {
